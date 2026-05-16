@@ -1,239 +1,44 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
+# Sosial Tədqiqat Metodları Portalı (Sabuhi Müəllim)
 
-import { useState, useMemo } from 'react';
-import { topics, Topic } from './data/topics';
-import TopicCard from './components/TopicCard';
-import AIChatAssistant from './components/AIChatAssistant';
-import { Book, Search, User as UserIcon, LogOut, GraduationCap, Menu, X, Landmark } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+Bu layihə Sosial İş ixtisası üzrə təhsil alan tələbələr üçün hazırlanmış interaktiv tədris portalıdır. Portal İnqilab Şahbazovun "Sosial işdə tədqiqat metodları" (Teas Press, 2019) kitabı əsasında qurulmuşdur.
 
-interface User {
-  ad: string;
-  soyad: string;
-  qrup: string;
-}
+## 🚀 Funksiyalar
 
-export default function App() {
-  const [user, setUser] = useState<User | null>(null);
-  const [loginForm, setLoginForm] = useState<User>({ ad: '', soyad: '', qrup: '' });
-  const [selectedTopicId, setSelectedTopicId] = useState<number>(1);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+- **İnteraktiv Mövzular:** 23 əsas mövzu üzrə ətraflı məlumat bazası.
+- **AI Chat Assistant:** Gemini 3 Flash modeli ilə təchiz olunmuş ağıllı köməkçi. Tələbələrin suallarını kitabın kontekstində cavablandırır.
+- **Mövzu Axtarışı:** Açar sözlər və başlıqlar üzrə sürətli axtarış.
+- **Responsive Dizayn:** Həm mobil, həm də masaüstü cihazlar üçün optimallaşdırılmış interfeys.
+- **Etik Normalar:** Tədqiqat etikasına dair xatırlatmalar və qaydalar.
 
-  const filteredTopics = useMemo(() => {
-    return topics.filter(t => 
-      t.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      t.keywords.some(k => k.toLowerCase().includes(searchQuery.toLowerCase()))
-    );
-  }, [searchQuery]);
+## 🛠 Texnologiyalar
 
-  const currentTopic = useMemo(() => 
-    topics.find(t => t.id === selectedTopicId) || topics[0], 
-  [selectedTopicId]);
+- **Frontend:** React 19, TypeScript, Tailwind CSS, Motion (framer-motion).
+- **Backend:** Node.js, Express.
+- **AI:** Google Generative AI (Gemini SDK).
+- **Icons:** Lucide-react.
 
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (loginForm.ad && loginForm.soyad && loginForm.qrup) {
-      setUser(loginForm);
-    }
-  };
+## ⚙️ Quraşdırılma
 
-  if (!user) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-[#1a2744] via-[#2d4a8a] to-[#1a2744] flex items-center justify-center p-4">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="bg-[#fdfaf5] rounded-2xl p-8 w-full max-w-md shadow-2xl border-t-4 border-[#c9a84c]"
-          id="login-card"
-        >
-          <div className="text-center mb-8">
-            <div className="w-24 h-24 bg-[#1a2744] rounded-full flex items-center justify-center mx-auto mb-4 border-2 border-[#c9a84c] shadow-lg">
-              <Landmark className="w-12 h-12 text-[#c9a84c]" />
-            </div>
-            <h1 className="font-serif text-2xl text-[#1a2744] font-bold">Sabuhi Müəllim Portal</h1>
-            <p className="text-neutral-500 italic mt-2">Sosial İşdə Tədqiqat Metodları</p>
-          </div>
+1. Repozitoriyanı klonlayın:
+   ```bash
+   git clone <repo-url>
+   ```
 
-          <div className="bg-amber-50 border-l-4 border-[#c9a84c] p-4 mb-6 text-sm text-amber-900 leading-relaxed">
-            <strong>⚖️ Etik Normalar</strong><br />
-            Məlumatlardan yalnız akademik və öyrənmə məqsədilə istifadəniz xahiş olunur.
-          </div>
+2. Dependency-ləri yükləyin:
+   ```bash
+   npm install
+   ```
 
-          <form onSubmit={handleLogin} className="space-y-4">
-            <div>
-              <label className="block text-xs font-bold text-[#1a2744] uppercase tracking-wider mb-1">Ad</label>
-              <input 
-                type="text" 
-                required
-                className="w-full px-4 py-2 rounded-lg border border-neutral-200 focus:ring-2 focus:ring-[#c9a84c]/20 focus:border-[#c9a84c] outline-none transition-all"
-                value={loginForm.ad}
-                onChange={e => setLoginForm({...loginForm, ad: e.target.value})}
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-bold text-[#1a2744] uppercase tracking-wider mb-1">Soyad</label>
-              <input 
-                type="text" 
-                required
-                className="w-full px-4 py-2 rounded-lg border border-neutral-200 focus:ring-2 focus:ring-[#c9a84c]/20 focus:border-[#c9a84c] outline-none transition-all"
-                value={loginForm.soyad}
-                onChange={e => setLoginForm({...loginForm, soyad: e.target.value})}
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-bold text-[#1a2744] uppercase tracking-wider mb-1">Qrup</label>
-              <input 
-                type="text" 
-                required
-                placeholder="Məs: 201-a"
-                className="w-full px-4 py-2 rounded-lg border border-neutral-200 focus:ring-2 focus:ring-[#c9a84c]/20 focus:border-[#c9a84c] outline-none transition-all"
-                value={loginForm.qrup}
-                onChange={e => setLoginForm({...loginForm, qrup: e.target.value})}
-              />
-            </div>
-            <button 
-              type="submit"
-              className="w-full bg-[#1a2744] text-[#c9a84c] py-3 rounded-lg font-serif font-bold text-lg hover:bg-opacity-90 transition-colors mt-4 shadow-md"
-            >
-              Daxil Ol →
-            </button>
-          </form>
-        </motion.div>
-      </div>
-    );
-  }
+3. `.env` faylını yaradın və Gemini API açarınızı əlavə edin:
+   ```env
+   GEMINI_API_KEY="Sizin_API_Açarınız"
+   ```
 
-  return (
-    <div className="min-h-screen bg-[#f8f4ec] flex flex-col">
-      {/* Header */}
-      <header className="bg-[#1a2744] text-white border-b-4 border-[#c9a84c] sticky top-0 z-30 px-4 py-3 flex items-center justify-between shadow-lg">
-        <div className="flex items-center gap-4">
-          <button 
-            onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-            className="lg:hidden p-2 hover:bg-white/10 rounded-lg transition-colors"
-          >
-            {isSidebarOpen ? <X /> : <Menu />}
-          </button>
-          <div className="flex items-center gap-3">
-            <div className="bg-[#c9a84c] p-2 rounded-lg hidden sm:block">
-              <GraduationCap className="w-6 h-6 text-[#1a2744]" />
-            </div>
-            <div>
-              <h1 className="font-serif text-lg sm:text-xl font-bold leading-none">Sabuhi Müəllim</h1>
-              <p className="text-[10px] sm:text-xs text-blue-200/70 tracking-widest uppercase mt-1">Sosial İşdə Tədqiqat Metodları</p>
-            </div>
-          </div>
-        </div>
+4. İnkişaf serverini başladın:
+   ```bash
+   npm run dev
+   ```
 
-        <div className="hidden md:flex items-center gap-4 bg-black/20 px-4 py-2 rounded-full border border-white/10">
-          <div className="text-right">
-            <p className="text-xs font-medium text-[#c9a84c]">{user.ad} {user.soyad}</p>
-            <p className="text-[10px] text-blue-200">{user.qrup} Qrupu</p>
-          </div>
-          <UserIcon className="w-8 h-8 p-1 bg-white/10 rounded-full" />
-        </div>
+## 📄 Lisenziya
 
-        <button 
-          onClick={() => setUser(null)}
-          className="p-2 hover:bg-red-500/20 rounded-lg text-red-300 transition-colors flex items-center gap-2 text-sm"
-        >
-          <span className="hidden sm:inline">Çıxış</span>
-          <LogOut className="w-4 h-4" />
-        </button>
-      </header>
-
-      <div className="flex-1 flex overflow-hidden">
-        {/* Sidebar */}
-        <aside className={`
-          fixed lg:relative z-20 w-80 bg-white border-r border-[#e8dfc8] h-[calc(100vh-76px)] flex flex-col transition-transform duration-300
-          ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
-        `}>
-          <div className="p-4 border-b border-neutral-100">
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" />
-              <input 
-                type="text"
-                placeholder="Mövzu axtar..."
-                className="w-full pl-10 pr-4 py-2 bg-neutral-50 rounded-xl border border-neutral-200 text-sm focus:ring-2 focus:ring-[#c9a84c]/20 outline-none"
-                value={searchQuery}
-                onChange={e => setSearchQuery(e.target.value)}
-              />
-            </div>
-          </div>
-          <nav className="flex-1 overflow-y-auto p-2 space-y-1 scrollbar-thin">
-            {filteredTopics.map(topic => (
-              <button
-                key={topic.id}
-                onClick={() => {
-                  setSelectedTopicId(topic.id);
-                  setIsSidebarOpen(false);
-                }}
-                className={`w-full text-left p-3 rounded-xl transition-all flex gap-3 items-start group
-                  ${selectedTopicId === topic.id 
-                    ? 'bg-[#1a2744] text-white shadow-md shadow-[#1a2744]/20' 
-                    : 'hover:bg-neutral-50 text-neutral-600'}
-                `}
-              >
-                <div className={`mt-0.5 p-1 rounded min-w-[24px] text-center text-xs font-mono font-bold
-                  ${selectedTopicId === topic.id ? 'bg-[#c9a84c] text-[#1a2744]' : 'bg-neutral-100 text-neutral-400 group-hover:bg-neutral-200'}
-                `}>
-                  {topic.id}
-                </div>
-                <span className="text-sm font-medium leading-tight">{topic.title}</span>
-              </button>
-            ))}
-          </nav>
-        </aside>
-
-        {/* Main Content */}
-        <main className="flex-1 overflow-y-auto bg-[#f8f4ec] p-4 sm:p-8 lg:p-12 scroll-smooth">
-          <div className="max-w-4xl mx-auto space-y-8">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={selectedTopicId}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -20 }}
-                transition={{ duration: 0.2 }}
-              >
-                <TopicCard topic={currentTopic} />
-              </motion.div>
-            </AnimatePresence>
-            
-            {/* Desktop Navigation Helper */}
-            <div className="flex justify-between items-center pt-8 border-t border-[#e8dfc8]">
-              <button 
-                disabled={selectedTopicId === 1}
-                onClick={() => setSelectedTopicId(selectedTopicId - 1)}
-                className="px-6 py-2 rounded-full border border-[#1a2744] text-[#1a2744] hover:bg-[#1a2744] hover:text-white transition-all disabled:opacity-30 disabled:pointer-events-none font-medium"
-              >
-                ← Əvvəlki Mövzu
-              </button>
-              <button 
-                disabled={selectedTopicId === topics.length}
-                onClick={() => setSelectedTopicId(selectedTopicId + 1)}
-                className="px-6 py-2 rounded-full bg-[#1a2744] text-white hover:bg-opacity-90 transition-all disabled:opacity-30 disabled:pointer-events-none font-medium"
-              >
-                Növbəti Mövzu →
-              </button>
-            </div>
-          </div>
-        </main>
-      </div>
-
-      <AIChatAssistant currentTopic={currentTopic} />
-
-      {/* Mobile Overlay */}
-      {isSidebarOpen && (
-        <div 
-          className="fixed inset-0 bg-black/50 z-10 lg:hidden"
-          onClick={() => setIsSidebarOpen(false)}
-        />
-      )}
-    </div>
-  );
-}
+Bu layihə Apache-2.0 lisenziyası altında yayılır.
